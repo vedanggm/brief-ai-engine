@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-carbon:       #1A1A1A;
+  --color-carbon-light: #242424;
+  --color-carbon-mid:   #2E2E2E;
+  --color-parchment:    #F9F8F6;
+  --color-parchment-dim:#EDE9E2;
+  --color-gold:         #C5A059;
+  --color-gold-light:   #D4B575;
+  --color-gold-muted:   #8A6E3A;
+  --color-slate:        #6B6B6B;
+  --color-red-flag:     #C0392B;
+  --color-red-muted:    #922B21;
+  --color-green-safe:   #1D7A4C;
+
+  --font-serif:  'Playfair Display', Georgia, serif;
+  --font-sans:   'Inter', system-ui, sans-serif;
+
+  --border-hair: 0.5px;
+  --radius-sm:   2px;
+  --radius-md:   4px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #1A1A1A;
+  color: #F9F8F6;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #1A1A1A; }
+::-webkit-scrollbar-thumb { background: #C5A059; border-radius: 2px; }
+
+/* ── Typography helpers ── */
+.font-serif   { font-family: 'Playfair Display', Georgia, serif; }
+.font-sans    { font-family: 'Inter', system-ui, sans-serif; }
+.text-gold    { color: #C5A059; }
+.text-parchment { color: #F9F8F6; }
+.text-slate   { color: #6B6B6B; }
+.text-red-flag { color: #C0392B; }
+.text-green-safe { color: #1D7A4C; }
+
+/* ── Border helpers ── */
+.border-hair        { border-width: 0.5px; }
+.border-gold        { border-color: #C5A059; }
+.border-parchment   { border-color: rgba(249,248,246,0.12); }
+.border-carbon-mid  { border-color: #2E2E2E; }
+
+/* ── Glass card ── */
+.card-luxury {
+  background: rgba(249,248,246,0.03);
+  border: 0.5px solid rgba(249,248,246,0.10);
+  border-radius: 4px;
+}
+
+/* ── Gold separator ── */
+.sep-gold {
+  height: 0.5px;
+  background: linear-gradient(90deg, transparent, #C5A059 40%, #C5A059 60%, transparent);
+}
+
+/* ── Animated gradient border for vault ── */
+@keyframes borderRotate {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.vault-border-anim {
+  background: linear-gradient(135deg, #C5A059, #2E2E2E, #C5A059, #8A6E3A, #2E2E2E);
+  background-size: 300% 300%;
+  animation: borderRotate 4s ease infinite;
+}
+
+/* ── Pulse glow on gold ── */
+@keyframes goldPulse {
+  0%, 100% { box-shadow: 0 0 0px rgba(197,160,89,0); }
+  50%       { box-shadow: 0 0 18px rgba(197,160,89,0.25); }
+}
+.gold-pulse { animation: goldPulse 3s ease-in-out infinite; }
+
+/* ── Shimmer loading ── */
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position: 600px 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #242424 25%, #2E2E2E 50%, #242424 75%);
+  background-size: 600px 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+/* ── Tag badges ── */
+.badge-risk {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+}
+.badge-high   { background: rgba(192,57,43,0.15); color: #C0392B; border: 0.5px solid #922B21; }
+.badge-medium { background: rgba(197,160,89,0.12); color: #C5A059; border: 0.5px solid #8A6E3A; }
+.badge-low    { background: rgba(29,122,76,0.12);  color: #1D7A4C; border: 0.5px solid #155C39; }
